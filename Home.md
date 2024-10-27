@@ -30,3 +30,16 @@ srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python train_walking_rnn.py --config 
 ```
 srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python infer_wild_walking_rnn.py --config configs/walking_rnn/MB_ft_walking_rnn.yaml --pretrained checkpoint/pretrain/MB_release --checkpoint checkpoint/walking_rnn/ --json_path data/walking/model/json/60.json
 ```
+
+# テキスト生成（Transformer)
+
+## 学習
+- `pip install transformers`をやる必要ある
+```
+srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python train_walking_transformer.py --config configs/walking_transformer/MB_ft_walking_transformer.yaml --pretrained checkpoint/pretrain/MB_release --checkpoint checkpoint/walking_transformer/
+```
+
+## Inference
+```
+srun -p p -t 50:00 --gres=gpu:2 --mem 32GB python infer_wild_walking_transformer.py --config configs/walking_transformer/MB_ft_walking_transformer.yaml --pretrained checkpoint/pretrain/MB_release --checkpoint checkpoint/walking_transformer/ --json_path data/walking/model/json/2.json
+```
