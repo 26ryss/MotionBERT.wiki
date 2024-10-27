@@ -28,5 +28,5 @@ srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python train_walking_rnn.py --config 
 
 ## Inference
 ```
-srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python train_walking_rnn.py --config configs/walking_rnn/MB_ft_walking_rnn.yaml --pretrained checkpoint/pretrain/MB_release --checkpoint checkpoint/walking_rnn/
+srun -p a -t 50:00 --gres=gpu:2 --mem 32GB python infer_wild_walking_rnn.py --config configs/walking_rnn/MB_ft_walking_rnn.yaml --pretrained checkpoint/pretrain/MB_release --checkpoint checkpoint/walking_rnn/ --json_path data/walking/model/json/60.json
 ```
